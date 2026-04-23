@@ -1,0 +1,309 @@
+/* src/styles.css */
+/* ───────────────────────────────────────────────
+   TESTIMONIOS APP — Estilo Editorial Refinado
+   Tipografía: Playfair Display + Lato
+   Paleta: crema cálido, grafito oscuro, dorado
+─────────────────────────────────────────────── */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap');
+
+/* ── Variables ─────────────────────────────── */
+:root {
+  --bg: #f5f0e8;
+  --card: #fffdf8;
+  --accent: #b8902a;
+  --accent-light: #e8d5a3;
+  --text: #1a1814;
+  --muted: #7a7264;
+  --border: #e2d9c8;
+  --shadow: 0 8px 32px rgba(26,24,20,0.10);
+  --shadow-hover: 0 16px 48px rgba(26,24,20,0.16);
+  --radius: 16px;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Reset & Base ──────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Lato', sans-serif;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(184,144,42,0.07) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(184,144,42,0.05) 0%, transparent 50%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
+  color: var(--text);
+}
+
+/* ── Layout principal ──────────────────────── */
+.app {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+/* ── Encabezado ────────────────────────────── */
+.app-header {
+  text-align: center;
+}
+
+.app-label {
+  font-family: 'Lato', sans-serif;
+  font-weight: 300;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.app-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 6vw, 2.8rem);
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+
+.app-title-line {
+  width: 48px;
+  height: 2px;
+  background: var(--accent);
+  margin: 0 auto;
+  border-radius: 2px;
+}
+
+/* ── Contenedor de la tarjeta ──────────────── */
+.card-wrapper {
+  width: 100%;
+}
+
+/* ── Tarjeta de testimonio ─────────────────── */
+.testimonial-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 36px 32px 28px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+  /* Animación de entrada al cambiar */
+  animation: fadeSlideIn 0.45s ease both;
+}
+
+/* Línea dorada decorativa superior */
+.testimonial-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 32px;
+  right: 32px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  border-radius: 0 0 4px 4px;
+}
+
+/* ── Animación de entrada ──────────────────── */
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ── Comilla decorativa ────────────────────── */
+.quote-icon {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 5rem;
+  line-height: 1;
+  color: var(--accent-light);
+  margin-bottom: -16px;
+  user-select: none;
+}
+
+/* ── Texto del testimonio ──────────────────── */
+.testimonial-text {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--text);
+  margin-bottom: 24px;
+}
+
+/* ── Separador ─────────────────────────────── */
+.testimonial-divider {
+  width: 40px;
+  height: 1px;
+  background: var(--accent);
+  margin-bottom: 20px;
+}
+
+/* ── Autor ─────────────────────────────────── */
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.testimonial-photo {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--accent-light);
+  flex-shrink: 0;
+}
+
+.testimonial-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.testimonial-name {
+  font-family: 'Lato', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+
+.testimonial-role {
+  font-family: 'Lato', sans-serif;
+  font-weight: 300;
+  font-size: 0.8rem;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+
+/* ── Controles ─────────────────────────────── */
+.controls-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.btn-control {
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  transition: all var(--transition);
+  box-shadow: 0 2px 8px rgba(26,24,20,0.06);
+}
+
+.btn-control:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: scale(1.08);
+  box-shadow: 0 4px 14px rgba(184,144,42,0.18);
+}
+
+.btn-control:active {
+  transform: scale(0.96);
+}
+
+.btn-random {
+  width: 52px;
+  height: 52px;
+  font-size: 1.1rem;
+  border-color: var(--accent-light);
+  background: linear-gradient(135deg, var(--card), #fef9ee);
+}
+
+.btn-random:hover {
+  background: linear-gradient(135deg, #fef9ee, #fdf0cc);
+}
+
+/* ── Dots indicadores ──────────────────────── */
+.dots {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--border);
+  transition: all var(--transition);
+  cursor: default;
+}
+
+.dot--active {
+  background: var(--accent);
+  transform: scale(1.4);
+  box-shadow: 0 0 0 3px rgba(184,144,42,0.15);
+}
+
+/* ── Contador ──────────────────────────────── */
+.counter {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+/* ── Responsive ────────────────────────────── */
+@media (max-width: 480px) {
+  body {
+    padding: 24px 12px;
+  }
+
+  .testimonial-card {
+    padding: 28px 20px 22px;
+  }
+
+  .testimonial-text {
+    font-size: 1rem;
+  }
+
+  .app-title {
+    font-size: 1.9rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .app {
+    max-width: 560px;
+  }
+
+  .testimonial-card {
+    padding: 40px 40px 32px;
+  }
+}

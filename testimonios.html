@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Testimonios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Variables ─────────────────────────────── */
+    :root {
+      --bg: #f5f0e8;
+      --card: #fffdf8;
+      --accent: #b8902a;
+      --accent-light: #e8d5a3;
+      --text: #1a1814;
+      --muted: #7a7264;
+      --border: #e2d9c8;
+      --shadow: 0 8px 32px rgba(26,24,20,0.10);
+      --radius: 16px;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(184,144,42,0.07) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(184,144,42,0.05) 0%, transparent 50%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 16px;
+      color: var(--text);
+    }
+
+    /* ── Layout principal ──────────────────────── */
+    .app {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+    }
+
+    /* ── Encabezado ────────────────────────────── */
+    .app-header { text-align: center; }
+
+    .app-label {
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .app-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 6vw, 2.8rem);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .app-title-line {
+      width: 48px;
+      height: 2px;
+      background: var(--accent);
+      margin: 0 auto;
+      border-radius: 2px;
+    }
+
+    /* ── Tarjeta ───────────────────────────────── */
+    .card-wrapper { width: 100%; }
+
+    .testimonial-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 36px 32px 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .testimonial-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 32px; right: 32px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      border-radius: 0 0 4px 4px;
+    }
+
+    /* Animación de entrada */
+    .testimonial-card.animate {
+      animation: fadeSlideIn 0.45s ease both;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ── Comilla decorativa ────────────────────── */
+    .quote-icon {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      line-height: 1;
+      color: var(--accent-light);
+      margin-bottom: -16px;
+      user-select: none;
+    }
+
+    /* ── Texto ─────────────────────────────────── */
+    .testimonial-text {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: var(--text);
+      margin-bottom: 24px;
+    }
+
+    /* ── Separador ─────────────────────────────── */
+    .testimonial-divider {
+      width: 40px;
+      height: 1px;
+      background: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    /* ── Autor ─────────────────────────────────── */
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .testimonial-photo {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent-light);
+      flex-shrink: 0;
+    }
+
+    .testimonial-name {
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text);
+      letter-spacing: 0.02em;
+      margin-bottom: 2px;
+    }
+
+    .testimonial-role {
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      font-size: 0.8rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── Controles ─────────────────────────────── */
+    .controls-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-control {
+      width: 44px; height: 44px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      transition: all var(--transition);
+      box-shadow: 0 2px 8px rgba(26,24,20,0.06);
+    }
+
+    .btn-control:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: scale(1.08);
+      box-shadow: 0 4px 14px rgba(184,144,42,0.18);
+    }
+
+    .btn-control:active { transform: scale(0.94); }
+
+    .btn-random {
+      width: 52px; height: 52px;
+      font-size: 1.1rem;
+      border-color: var(--accent-light);
+      background: linear-gradient(135deg, var(--card), #fef9ee);
+    }
+
+    /* ── Dots ──────────────────────────────────── */
+    .dots {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--border);
+      transition: all var(--transition);
+    }
+
+    .dot.active {
+      background: var(--accent);
+      transform: scale(1.4);
+      box-shadow: 0 0 0 3px rgba(184,144,42,0.15);
+    }
+
+    /* ── Contador ──────────────────────────────── */
+    .counter {
+      font-size: 0.78rem;
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+
+    /* ── Barra de progreso autoplay ────────────── */
+    .progress-bar-wrapper {
+      width: 100%;
+      height: 3px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+      width: 0%;
+      transition: width linear;
+    }
+
+    /* ── Responsive ────────────────────────────── */
+    @media (max-width: 480px) {
+      body { padding: 24px 12px; }
+      .testimonial-card { padding: 28px 20px 22px; }
+      .testimonial-text { font-size: 1rem; }
+      .app-title { font-size: 1.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+<main class="app">
+  <!-- Encabezado -->
+  <header class="app-header">
+    <p class="app-label">Lo que dicen nuestros clientes</p>
+    <h1 class="app-title">Testimonios</h1>
+    <div class="app-title-line"></div>
+  </header>
+
+  <!-- Barra de progreso del autoplay -->
+  <div class="progress-bar-wrapper" aria-hidden="true">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <!-- Tarjeta de testimonio -->
+  <div class="card-wrapper">
+    <article class="testimonial-card animate" id="testimonialCard">
+      <span class="quote-icon" aria-hidden="true">"</span>
+      <p class="testimonial-text" id="textoTestimonio"></p>
+      <div class="testimonial-divider"></div>
+      <div class="testimonial-author">
+        <img class="testimonial-photo" id="fotoTestimonio" src="" alt="" />
+        <div class="testimonial-info">
+          <h3 class="testimonial-name" id="nombreTestimonio"></h3>
+          <p class="testimonial-role" id="cargoTestimonio"></p>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Controles -->
+  <div class="controls-wrapper">
+    <div class="controls" role="group" aria-label="Controles de testimonios">
+      <button class="btn-control" id="btnPrev" aria-label="Anterior" title="Anterior">◀</button>
+      <button class="btn-control btn-random" id="btnRandom" aria-label="Aleatorio" title="Aleatorio">🎲</button>
+      <button class="btn-control" id="btnNext" aria-label="Siguiente" title="Siguiente">▶</button>
+    </div>
+    <div class="dots" id="dots" role="tablist" aria-label="Testimonios"></div>
+    <p class="counter" id="counter" aria-live="polite"></p>
+  </div>
+</main>
+
+<script>
+  // ── data.js ──────────────────────────────────────────────────────────────
+  const testimonios = [
+    { id: 1, nombre: 'Ana Pérez',       cargo: 'CEO - EmpresaX',          texto: 'Este servicio cambió la forma en que trabajamos. ¡Altamente recomendado!', foto: 'https://i.pravatar.cc/150?img=32' },
+    { id: 2, nombre: 'Luis García',     cargo: 'Freelancer',              texto: 'Me ayudó a duplicar mis clientes. Fácil de usar y fiable.', foto: 'https://i.pravatar.cc/150?img=12' },
+    { id: 3, nombre: 'María López',     cargo: 'Marketing Lead',          texto: 'Resultados visibles en pocas semanas. Excelente soporte.', foto: 'https://i.pravatar.cc/150?img=45' },
+    { id: 4, nombre: 'Carlos Mendoza',  cargo: 'Director de Operaciones', texto: 'La plataforma superó nuestras expectativas. El equipo de soporte responde en minutos.', foto: 'https://i.pravatar.cc/150?img=7' },
+    { id: 5, nombre: 'Sofía Ramírez',   cargo: 'Diseñadora UX - Studio R',texto: 'Nunca pensé que una herramienta pudiera simplificar tanto nuestro flujo de trabajo. Increíble.', foto: 'https://i.pravatar.cc/150?img=47' },
+    { id: 6, nombre: 'Javier Torres',   cargo: 'Emprendedor Digital',     texto: 'Desde que lo adoptamos, nuestras ventas crecieron un 40%. No podría imaginar trabajar sin esto.', foto: 'https://i.pravatar.cc/150?img=15' },
+    { id: 7, nombre: 'Valentina Cruz',  cargo: 'Product Manager - TechCo',texto: 'La integración fue sencilla y el impacto fue inmediato. Totalmente recomendado para equipos ágiles.', foto: 'https://i.pravatar.cc/150?img=44' },
+    { id: 8, nombre: 'Ricardo Fuentes', cargo: 'CTO - Innova Labs',       texto: 'Robustez técnica impresionante. Llevamos 2 años usando el servicio sin ningún problema.', foto: 'https://i.pravatar.cc/150?img=68' },
+  ];
+
+  // ── Estado ────────────────────────────────────────────────────────────────
+  const AUTOPLAY_MS = 5000;
+  let index = 0;
+  let autoplayTimer = null;
+  let progressTimer = null;
+
+  // ── Referencias DOM ───────────────────────────────────────────────────────
+  const card       = document.getElementById('testimonialCard');
+  const foto       = document.getElementById('fotoTestimonio');
+  const texto      = document.getElementById('textoTestimonio');
+  const nombre     = document.getElementById('nombreTestimonio');
+  const cargo      = document.getElementById('cargoTestimonio');
+  const dotsEl     = document.getElementById('dots');
+  const counter    = document.getElementById('counter');
+  const progressEl = document.getElementById('progressBar');
+
+  // ── Renderizar testimonio ─────────────────────────────────────────────────
+  function render(newIndex) {
+    index = (newIndex + testimonios.length) % testimonios.length;
+    const t = testimonios[index];
+
+    // Datos
+    foto.src    = t.foto;
+    foto.alt    = `Foto de ${t.nombre}`;
+    texto.textContent  = t.texto;
+    nombre.textContent = t.nombre;
+    cargo.textContent  = t.cargo;
+    counter.textContent = `${index + 1} / ${testimonios.length}`;
+
+    // Animación: quitar y volver a poner la clase para re-triggear
+    card.classList.remove('animate');
+    void card.offsetWidth; // forzar reflow
+    card.classList.add('animate');
+
+    // Dots
+    dotsEl.querySelectorAll('.dot').forEach((d, i) => {
+      d.classList.toggle('active', i === index);
+      d.setAttribute('aria-selected', i === index);
+    });
+  }
+
+  // ── Construir dots ────────────────────────────────────────────────────────
+  function buildDots() {
+    dotsEl.innerHTML = '';
+    testimonios.forEach((_, i) => {
+      const d = document.createElement('span');
+      d.className = 'dot';
+      d.setAttribute('role', 'tab');
+      d.setAttribute('aria-label', `Testimonio ${i + 1}`);
+      dotsEl.appendChild(d);
+    });
+  }
+
+  // ── Barra de progreso ─────────────────────────────────────────────────────
+  function startProgress() {
+    clearInterval(progressTimer);
+    progressEl.style.transition = 'none';
+    progressEl.style.width = '0%';
+
+    // Pequeño delay para que el reset sea visible
+    setTimeout(() => {
+      progressEl.style.transition = `width ${AUTOPLAY_MS}ms linear`;
+      progressEl.style.width = '100%';
+    }, 30);
+  }
+
+  // ── Autoplay ──────────────────────────────────────────────────────────────
+  function startAutoplay() {
+    clearInterval(autoplayTimer);
+    startProgress();
+    autoplayTimer = setInterval(() => {
+      render(index + 1);
+      startProgress();
+    }, AUTOPLAY_MS);
+  }
+
+  // ── Manejo de interacción (pausa y reinicia autoplay) ─────────────────────
+  function handleAction(fn) {
+    fn();
+    startAutoplay(); // reinicia el temporizador desde 0
+  }
+
+  // ── Navegación ────────────────────────────────────────────────────────────
+  const next   = () => render(index + 1);
+  const prev   = () => render(index - 1);
+  const random = () => {
+    let r = Math.floor(Math.random() * testimonios.length);
+    if (r === index) r = (r + 1) % testimonios.length;
+    render(r);
+  };
+
+  // ── Teclado (izquierda / derecha) ─────────────────────────────────────────
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft')  handleAction(prev);
+    if (e.key === 'ArrowRight') handleAction(next);
+  });
+
+  // ── Eventos botones ───────────────────────────────────────────────────────
+  document.getElementById('btnPrev').addEventListener('click',   () => handleAction(prev));
+  document.getElementById('btnNext').addEventListener('click',   () => handleAction(next));
+  document.getElementById('btnRandom').addEventListener('click', () => handleAction(random));
+
+  // ── Inicialización ────────────────────────────────────────────────────────
+  buildDots();
+  render(0);
+  startAutoplay();
+</script>
+</body>
+</html>
